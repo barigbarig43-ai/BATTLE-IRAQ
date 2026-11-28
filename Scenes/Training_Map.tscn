@@ -1,11 +1,18 @@
-[gd_scene format=3]
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(100, 1, 100)
 
 [node name="TrainingMap" type="Node3D"]
 
 [node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
 
 [node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
-mesh = PlaneMesh.new()
+mesh = SubResource("BoxMesh_ground")
 
 [node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
-shape = BoxShape3D.new()
+shape = SubResource("BoxShape3D_ground")
