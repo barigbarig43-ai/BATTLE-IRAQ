@@ -1,14 +1,12 @@
+
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1"]
-
 [ext_resource type="Script" path="res://Scripts/Player/health.gd" id="2"]
-
 [ext_resource type="Script" path="res://Scripts/Weapons/weapon.gd" id="3"]
-
 [ext_resource type="Script" path="res://Scripts/Weapons/ammo.gd" id="4"]
-
 [ext_resource type="Script" path="res://Scripts/Player/camera_controller.gd" id="5"]
+[ext_resource type="Script" path="res://Scripts/Player/mobile_controls.gd" id="6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.4
@@ -43,3 +41,6 @@ script = ExtResource("3")
 
 [node name="Ammo" type="Node" parent="Weapon"]
 script = ExtResource("4")
+
+[node name="MobileControls" type="Node" parent="."]
+script = ExtResource("6")
