@@ -1,5 +1,15 @@
 extends CharacterBody3D
+func _ready():
+    add_key("move_left", KEY_A)
+    add_key("move_right", KEY_D)
+    add_key("move_forward", KEY_W)
+    add_key("move_back", KEY_S)
+    add_key("jump", KEY_SPACE)
 
+func add_key(action_name: String, key_code: Key):
+    var event = InputEventKey.new()
+    event.physical_keycode = key_code
+    InputMap.action_add_event(action_name, event)
 @export var move_speed: float = 5.0
 @export var jump_force: float = 4.5
 @export var gravity: float = 9.8
