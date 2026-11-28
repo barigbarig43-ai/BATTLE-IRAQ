@@ -8,14 +8,21 @@ func _physics_process(delta):
     if not is_on_floor():
         velocity.y -= gravity * delta
 
-    var input_dir = Vector2(
-        Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
-        Input.get_action_strength("move_back") - Input.get_action_strength("move_forward")
+    var input_dir = Input.get_vector(
+        "move_left",
+        "move_right",
+        "move_forward",
+        "move_back"
     )
 
-    input_dir = input_dir.normalized()
-
     var direction = Vector3(input_dir.x, 0, input_dir.y)
+
+    var camera = get_viewport().get_camera_3d()
+
+    if camera:
+        direction = camera.global_transform.basis * direction
+        direction.y = 0
+        direction = direction.normalized()
 
     velocity.x = direction.x * move_speed
     velocity.z = direction.z * move_speed
