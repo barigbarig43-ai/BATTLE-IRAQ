@@ -1,5 +1,15 @@
+
 extends CharacterBody3D
+
+@export var move_speed: float = 5.0
+@export var jump_force: float = 4.5
+@export var gravity: float = 9.8
+
+var mobile_controls: Node
+
 func _ready():
+    mobile_controls = get_node_or_null("../MobileControls")
+
     add_key("move_left", KEY_A)
     add_key("move_right", KEY_D)
     add_key("move_forward", KEY_W)
@@ -10,9 +20,6 @@ func add_key(action_name: String, key_code: Key):
     var event = InputEventKey.new()
     event.physical_keycode = key_code
     InputMap.action_add_event(action_name, event)
-@export var move_speed: float = 5.0
-@export var jump_force: float = 4.5
-@export var gravity: float = 9.8
 
 func _physics_process(delta):
     if not is_on_floor():
@@ -24,6 +31,11 @@ func _physics_process(delta):
         "move_forward",
         "move_back"
     )
+
+    if mobile_controls != null:
+        input_dir += mobile_controls.move_input
+
+    input_dir = input_dir.limit_length(1.0)
 
     var direction = Vector3(input_dir.x, 0, input_dir.y)
 
